@@ -53,6 +53,12 @@ retrieval-diversity-check -i data.json -f json
 retrieval-diversity-check -i input.txt -t 0.85 -v
 ```
 
+A JSON input is a plain list of strings:
+
+```json
+["text1", "text2", "text3"]
+```
+
 | Option | Default | Description |
 |--------|---------|-------------|
 | `-i`, `--input` | stdin | Input file path |
@@ -60,11 +66,35 @@ retrieval-diversity-check -i input.txt -t 0.85 -v
 | `-t`, `--threshold` | `0.9` | Similarity threshold |
 | `-v`, `--verbose` | off | Show the similarity matrix |
 
+When duplicates are found, the tool prints the duplicate pairs with their similarity scores and the saved-token percentage:
+
+```
+Total texts: 10
+Unique texts: 6
+Duplicate texts: 4
+
+⚠️  Detected 4 duplicate sources
+💰 Saved 40% tokens for you
+
+Duplicate text pairs:
+  • Text #1 ↔ Text #3 (similarity: 0.95)
+  • Text #2 ↔ Text #5 (similarity: 0.92)
+```
+
+With no duplicates, it reports that all texts have sufficient diversity and high information entropy.
+
+Built with scikit-learn, NumPy, and Rich; tests use pytest.
+
 ## Development
 
 ```bash
 poetry run pytest -v
 ```
+
+## Related
+
+- [dsh-library](https://github.com/PerryLink/dsh-library) — the DSH plugin this tool was ported into
+- [PerryLink](https://github.com/PerryLink) — the PerryLink DSH Plugin Family
 
 ## License
 

@@ -53,6 +53,12 @@ retrieval-diversity-check -i data.json -f json
 retrieval-diversity-check -i input.txt -t 0.85 -v
 ```
 
+JSON 输入是一个纯字符串列表：
+
+```json
+["text1", "text2", "text3"]
+```
+
 | 参数 | 默认值 | 说明 |
 |------|--------|------|
 | `-i`, `--input` | stdin | 输入文件路径 |
@@ -60,11 +66,35 @@ retrieval-diversity-check -i input.txt -t 0.85 -v
 | `-t`, `--threshold` | `0.9` | 相似度阈值 |
 | `-v`, `--verbose` | 关 | 显示相似度矩阵 |
 
+检测到重复时，工具会输出重复文本对及其相似度分数，以及可节省的 Token 百分比：
+
+```
+总文本数: 10
+唯一文本: 6
+重复文本: 4
+
+⚠️  检测到 4 个重复源
+💰 已为您节省 40% Token
+
+重复文本对:
+  • 文本 #1 ↔ 文本 #3 (相似度: 0.95)
+  • 文本 #2 ↔ 文本 #5 (相似度: 0.92)
+```
+
+未检测到重复时，它会报告所有文本都具有足够的多样性、信息熵高。
+
+基于 scikit-learn、NumPy 与 Rich 构建；测试使用 pytest。
+
 ## 开发
 
 ```bash
 poetry run pytest -v
 ```
+
+## 相关项目
+
+- [dsh-library](https://github.com/PerryLink/dsh-library) —— 本工具已移植进的 DSH 插件
+- [PerryLink](https://github.com/PerryLink) —— PerryLink DSH 插件家族
 
 ## 许可证
 
