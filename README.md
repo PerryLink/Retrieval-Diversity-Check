@@ -1,6 +1,7 @@
 <div align="center">
 
 # Retrieval-Diversity-Check
+[![Gitee](https://img.shields.io/badge/Gitee-mirror-c71d23?logo=gitee)](https://gitee.com/perrylink/retrieval-diversity-check)
 
 **A CLI tool that detects duplicate content among retrieval results using TF-IDF cosine similarity to help reduce redundant tokens in RAG systems.**
 
